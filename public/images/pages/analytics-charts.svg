@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Analytics charts illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#ECFEFF"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="88" y="112" fill="#0B1220" font-size="34" font-family="Arial, sans-serif" font-weight="700">Analytics &amp; Reporting</text>
+  <text x="88" y="145" fill="#475569" font-size="20" font-family="Arial, sans-serif">Sales, returns, and channel performance at a glance</text>
+  <rect x="88" y="190" width="500" height="470" rx="20" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="628" y="190" width="484" height="470" rx="20" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g fill="#4F46E5"><rect x="140" y="470" width="64" height="140" rx="10"/><rect x="235" y="410" width="64" height="200" rx="10"/><rect x="330" y="350" width="64" height="260" rx="10"/><rect x="425" y="290" width="64" height="320" rx="10"/></g>
+  <g fill="#64748B" font-family="Arial, sans-serif" font-size="18"><text x="152" y="640">AMZ</text><text x="247" y="640">FLP</text><text x="342" y="640">MYN</text><text x="437" y="640">MSH</text></g>
+  <polyline points="680,560 770,500 860,525 950,430 1055,360" fill="none" stroke="url(#line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#06B6D4"><circle cx="680" cy="560" r="8"/><circle cx="770" cy="500" r="8"/><circle cx="860" cy="525" r="8"/><circle cx="950" cy="430" r="8"/><circle cx="1055" cy="360" r="8"/></g>
+  <text x="120" y="235" fill="#0B1220" font-size="24" font-family="Arial, sans-serif" font-weight="700">Channel sales</text>
+  <text x="660" y="235" fill="#0B1220" font-size="24" font-family="Arial, sans-serif" font-weight="700">Growth trend</text>
+</svg>

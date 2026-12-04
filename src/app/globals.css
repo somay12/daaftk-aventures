@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8fc;
+  --foreground: #0b1220;
+  --card: #ffffff;
+  --card-foreground: #0b1220;
+  --muted: #eef2f7;
+  --muted-foreground: #475569;
+  --border: rgba(15, 23, 42, 0.08);
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --accent: #c2410c;
+  --accent-foreground: #ffffff;
+  --ring: #4f46e5;
+  --navy: #0b1220;
+  --navy-soft: #111a2e;
+  --cyan: #06b6d4;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 1px 6px rgba(15,23,42,.04);
+  --shadow-md: 0 12px 30px rgba(15,23,42,.08);
+  --shadow-lg: 0 24px 60px rgba(15,23,42,.12);
+  --shadow-glow: 0 18px 50px rgba(79,70,229,.22);
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #f8fafc;
+  --card: rgba(17, 26, 46, 0.72);
+  --card-foreground: #f8fafc;
+  --muted: rgba(148, 163, 184, 0.12);
+  --muted-foreground: #94a3b8;
+  --border: rgba(148, 163, 184, 0.16);
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --accent: #c2410c;
+  --accent-foreground: #ffffff;
+  --ring: #818cf8;
+  --navy: #0b1220;
+  --navy-soft: #111a2e;
+  --cyan: #06b6d4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.2);
+  --shadow-md: 0 12px 30px rgba(0,0,0,.28);
+  --shadow-lg: 0 24px 60px rgba(0,0,0,.35);
+  --shadow-glow: 0 18px 50px rgba(99,102,241,.25);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-cyan: var(--cyan);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-plus-jakarta);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
+
+@layer base {
+  * { @apply border-border; }
+  img, video, canvas { max-width: 100%; height: auto; }
+  svg { max-width: 100%; height: auto; flex-shrink: 0; }
+  ::selection { background: rgba(79, 70, 229, 0.2); }
+  a, button, [role="button"], input, select, textarea {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .container-site { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section-padding { @apply py-16 md:py-24; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary; }
+  .section-title { @apply font-heading text-balance text-foreground font-bold tracking-[-0.03em] text-3xl leading-tight sm:text-4xl lg:text-5xl; }
+  .section-subtitle { @apply mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg; }
+  .glass { @apply border border-white/20 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-white/5; }
+  .surface-card { box-shadow: var(--shadow-sm); }
+  .surface-card:hover { box-shadow: var(--shadow-md); }
+  .gradient-text { @apply bg-gradient-to-r from-primary via-cyan to-primary bg-clip-text text-transparent; }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(79, 70, 229, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(79, 70, 229, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 50s linear infinite; }
+.animate-marquee:hover, .group:hover .animate-marquee, .group:focus-within .animate-marquee { animation-play-state: paused; }
+.logo-glow {
+  position: relative;
+  isolation: isolate;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 0 10px 1px rgba(91, 91, 240, 0.18);
+}
+.logo-glow:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 12px 2px rgba(91, 91, 240, 0.24);
+}
+@media (max-width: 640px) {
+  .logo-glow { box-shadow: 0 0 8px 1px rgba(91, 91, 240, 0.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .animate-marquee { animation: none !important; transform: none !important; }
+  .logo-glow { transition: none !important; }
+}
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+@keyframes enter { from { opacity: var(--tw-enter-opacity,1); transform: translate3d(var(--tw-enter-translate-x,0),var(--tw-enter-translate-y,0),0) scale3d(var(--tw-enter-scale,1),var(--tw-enter-scale,1),1); } }
+@keyframes exit { to { opacity: var(--tw-exit-opacity,1); transform: translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0) scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),1); } }
+.animate-accordion-down { animation: accordion-down 0.2s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.2s ease-out; }
+.animate-in { animation-name: enter; animation-duration: 150ms; --tw-enter-opacity: initial; --tw-enter-scale: initial; --tw-enter-translate-x: initial; --tw-enter-translate-y: initial; }
+.animate-out { animation-name: exit; animation-duration: 150ms; --tw-exit-opacity: initial; --tw-exit-scale: initial; --tw-exit-translate-x: initial; --tw-exit-translate-y: initial; }
+.fade-in-0 { --tw-enter-opacity: 0; } .fade-out-0 { --tw-exit-opacity: 0; }
+.slide-in-from-right { --tw-enter-translate-x: 100%; } .slide-out-to-right { --tw-exit-translate-x: 100%; }

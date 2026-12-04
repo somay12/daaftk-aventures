@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Warehouse inventory illustration">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="88" y="112" fill="#0B1220" font-size="34" font-family="Arial, sans-serif" font-weight="700">Inventory Management</text>
+  <text x="88" y="145" fill="#475569" font-size="20" font-family="Arial, sans-serif">Real-time stock visibility across channels</text>
+  <g stroke="#94A3B8" stroke-width="10"><line x1="140" y1="190" x2="140" y2="650"/><line x1="360" y1="190" x2="360" y2="650"/><line x1="580" y1="190" x2="580" y2="650"/><line x1="800" y1="190" x2="800" y2="650"/><line x1="1020" y1="190" x2="1020" y2="650"/>
+  <line x1="90" y1="280" x2="1070" y2="280"/><line x1="90" y1="410" x2="1070" y2="410"/><line x1="90" y1="540" x2="1070" y2="540"/></g>
+  <g fill="#FDBA74" stroke="#EA580C" stroke-width="2"><rect x="170" y="215" width="78" height="52" rx="6"/><rect x="260" y="215" width="78" height="52" rx="6"/><rect x="390" y="215" width="78" height="52" rx="6"/><rect x="480" y="215" width="78" height="52" rx="6"/><rect x="170" y="345" width="78" height="52" rx="6"/><rect x="260" y="345" width="78" height="52" rx="6"/><rect x="610" y="345" width="78" height="52" rx="6"/><rect x="700" y="345" width="78" height="52" rx="6"/><rect x="830" y="475" width="78" height="52" rx="6"/><rect x="920" y="475" width="78" height="52" rx="6"/></g>
+  <rect x="760" y="590" width="340" height="110" rx="18" fill="#0B1220"/><text x="790" y="635" fill="#F8FAFC" font-size="24" font-family="Arial, sans-serif" font-weight="700">Real-time stock sync</text><text x="790" y="668" fill="#22C55E" font-size="20" font-family="Arial, sans-serif">No stockouts • No overselling</text>
+</svg>
